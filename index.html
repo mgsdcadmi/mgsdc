@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+  <meta charset="UTF-8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MGSDC Mess Admin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>MGSDC Mess Admin</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="messFrame" allow="camera *; microphone *; geolocation *; clipboard-read *; clipboard-write *" allowfullscreen></iframe>
+  <script>
+    (function() {
+      const BASE_URL = "https://script.google.com/macros/s/AKfycbz-tVriBhgWg0fEuVjnO688ZXKRkRBXr9SjEr7Nc-doUx8dp4zgM-eZUfeoaemxcG9A/exec";
+      const params = new URLSearchParams(window.location.search || "");
+      const role = (params.get("role") || "admin").toLowerCase();
+
+      if (!params.get("role")) {
+        params.set("role", "admin");
+      }
+      const qs = params.toString();
+      const frame = document.getElementById("messFrame");
+      frame.src = BASE_URL + (qs ? ("?" + qs) : "");
+
+      if (role === "admin") document.title = "MGSDC Mess Admin";
+      else if (role === "incharge" || role === "mess") document.title = "MGSDC Mess Incharge";
+      else document.title = "MGSDC Mess Portal";
+    })();
+  </script>
+</body>
+</html>
