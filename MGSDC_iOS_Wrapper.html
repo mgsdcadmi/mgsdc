@@ -33,12 +33,16 @@
   <script>
     (function() {
       const BASE_URL = "https://script.google.com/macros/s/AKfycbzjpVRfK5eTpUTa72K-yeV75nE2jRBWk2PLhn6c2KWFZmEDvjYOkgY5LKajl8wwseni/exec";
-      const search = window.location.search || "";
-      const frame = document.getElementById("mgsdcFrame");
-      frame.src = BASE_URL + search;
+      const params = new URLSearchParams(window.location.search || "");
+      const role = (params.get("role") || "store").toLowerCase();
 
-      const params = new URLSearchParams(search);
-      const role = (params.get("role") || "").toLowerCase();
+      if (!params.get("role")) {
+        params.set("role", "store");
+      }
+      const qs = params.toString();
+      const frame = document.getElementById("mgsdcFrame");
+      frame.src = BASE_URL + (qs ? ("?" + qs) : "");
+
       if (role === "admin") document.title = "MGSDC Admin";
       else if (role === "store") document.title = "MGSDC Store";
       else if (role === "assign") document.title = "MGSDC Assign";
